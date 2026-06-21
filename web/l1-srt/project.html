@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détails du projet | L1-SRT Network Infrastructure</title>
+  <meta name="description" content="Architecture réseau, plan d'adressage IP, configurations du routeur, DNS, FTP et Web, galerie de captures et commandes d'administration réseau du projet L1-SRT sous Cisco Packet Tracer.">
+  <meta name="keywords" content="plan adressage IP, configuration routeur Cisco, DNS, FTP, serveur Web, ping, tracert, nslookup, arp, netstat, ipconfig, Cisco Packet Tracer">
+  <meta name="author" content="Abdourahmane Niang (Niang-pixels) & Mouhamed Ndiaye">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">P20</span> L1-SRT</a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="about.html">À propos</a>
+        <a href="project.html" class="active">Projet</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-secondary btn-sm" data-github-link>
+          <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repository
+        </a>
+        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== EN-TÊTE DE PAGE ===================== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Accueil</a> <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i> <span>Projet</span></div>
+      <h1>Détails techniques du projet</h1>
+      <p>Architecture, adressage IP, configurations des équipements, captures d'écran et commandes de diagnostic — l'intégralité de la réalisation, documentée étape par étape.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SOMMAIRE STICKY ===================== -->
+  <nav class="toc-bar" aria-label="Sommaire de la page">
+    <div class="toc-list">
+      <a href="#architecture">Architecture</a>
+      <a href="#adressage">Adressage IP</a>
+      <a href="#config-routeur">Routeur</a>
+      <a href="#config-dns">DNS</a>
+      <a href="#config-ftp">FTP</a>
+      <a href="#config-web">Web</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#commandes">Commandes</a>
+      <a href="#resultats">Résultats</a>
+      <a href="#conclusion">Conclusion</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===================== ARCHITECTURE RÉSEAU ===================== -->
+    <section class="section reveal" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Architecture</span>
+          <h2 class="section-title">Architecture réseau</h2>
+          <p class="section-sub">Topologie complète réalisée sous Cisco Packet Tracer.</p>
+        </div>
+        <div class="topology-panel">
+          <div class="topology-panel-bar">
+            <span class="mono">topology.png</span>
+            <span class="status"><i class="dot-live" aria-hidden="true"></i> Cisco Packet Tracer</span>
+          </div>
+          <div class="topology-img-wrap">
+            <div class="shot" style="aspect-ratio:16/8;">
+              <img src="topologiePNG.PNG" alt="Topologie complète du réseau L1-SRT" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;">
+                <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                <span>topology.png — capture d'écran Packet Tracer à insérer ici</span>
+              </div>
+            </div>
+          </div>
+          <div class="topology-panel-foot">
+            <p>Deux LAN (10 postes chacun) raccordés à leurs switches respectifs, eux-mêmes connectés à un routeur central qui donne également accès au segment serveurs (DNS, FTP, Web ×2).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PLAN D'ADRESSAGE IP ===================== -->
+    <section class="section section--alt reveal" id="adressage">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Adressage</span>
+          <h2 class="section-title">Plan d'adressage IP</h2>
+          <p class="section-sub">Trois sous-réseaux /24 : LAN 1, LAN 2 et le segment serveurs.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="ip-table">
+            <thead>
+              <tr><th>Équipement</th><th>Réseau</th><th>Adresse IP</th><th>Masque</th><th>Rôle</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Routeur — Fa0/0</td><td><span class="lan-pill">LAN 1</span></td><td class="mono">192.168.10.1</td><td class="mono">255.255.255.0</td><td>Passerelle LAN 1</td></tr>
+              <tr><td>Routeur — Fa0/1</td><td><span class="lan-pill lan2">LAN 2</span></td><td class="mono">192.168.20.1</td><td class="mono">255.255.255.0</td><td>Passerelle LAN 2</td></tr>
+              <tr><td>Routeur — Fa0/2</td><td>Serveurs</td><td class="mono">192.168.30.1</td><td class="mono">255.255.255.0</td><td>Passerelle segment serveurs</td></tr>
+              <tr><td>Switch SW-1</td><td><span class="lan-pill">LAN 1</span></td><td class="mono">192.168.10.2</td><td class="mono">255.255.255.0</td><td>Interface de gestion</td></tr>
+              <tr><td>Switch SW-2</td><td><span class="lan-pill lan2">LAN 2</span></td><td class="mono">192.168.20.2</td><td class="mono">255.255.255.0</td><td>Interface de gestion</td></tr>
+              <tr><td>PC-01 → PC-10</td><td><span class="lan-pill">LAN 1</span></td><td class="mono">192.168.10.11 – .20</td><td class="mono">255.255.255.0</td><td>Postes clients</td></tr>
+              <tr><td>PC-11 → PC-20</td><td><span class="lan-pill lan2">LAN 2</span></td><td class="mono">192.168.20.11 – .20</td><td class="mono">255.255.255.0</td><td>Postes clients</td></tr>
+              <tr><td>Serveur DNS</td><td>Serveurs</td><td class="mono">192.168.30.2</td><td class="mono">255.255.255.0</td><td>Résolution de noms</td></tr>
+              <tr><td>Serveur FTP</td><td>Serveurs</td><td class="mono">192.168.30.3</td><td class="mono">255.255.255.0</td><td>Transfert de fichiers</td></tr>
+              <tr><td>Serveur Web 1</td><td>Serveurs</td><td class="mono">192.168.30.4</td><td class="mono">255.255.255.0</td><td>Site institutionnel</td></tr>
+              <tr><td>Serveur Web 2</td><td>Serveurs</td><td class="mono">192.168.30.5</td><td class="mono">255.255.255.0</td><td>Site secondaire</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONFIGURATION DU ROUTEUR ===================== -->
+    <section class="section reveal" id="config-routeur">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Configuration</span>
+          <h2 class="section-title">Configuration du routeur</h2>
+        </div>
+        <div class="card config-panel">
+          <div class="config-shot">
+            <div class="shot">
+              <img src="config router R1.PNG" alt="Capture de la configuration du routeur Cisco" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-route" aria-hidden="true"></i><span>router-config.png — capture CLI à insérer ici</span></div>
+            </div>
+          </div>
+          <div class="config-info">
+            <h3>IOS Cisco — interfaces & routage</h3>
+            <p>Activation des trois interfaces FastEthernet, attribution des adresses de passerelle et configuration du routage entre les sous-réseaux LAN 1, LAN 2 et serveurs.</p>
+            <div class="kv-list">
+              <div class="kv-row"><span class="k">Fa0/0 (LAN 1)</span><span class="v">192.168.10.1 /24</span></div>
+              <div class="kv-row"><span class="k">Fa0/1 (LAN 2)</span><span class="v">192.168.20.1 /24</span></div>
+              <div class="kv-row"><span class="k">Fa0/2 (Serveurs)</span><span class="v">192.168.30.1 /24</span></div>
+              <div class="kv-row"><span class="k">Routage</span><span class="v">Directement connecté</span></div>
+              <div class="kv-row"><span class="k">État des interfaces</span><span class="v">up / up</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONFIGURATION DNS ===================== -->
+    <section class="section section--alt reveal" id="config-dns">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Configuration</span>
+          <h2 class="section-title">Configuration DNS</h2>
+        </div>
+        <div class="card config-panel">
+          <div class="config-shot">
+            <div class="shot">
+              <img src="dns-configuration.PNG" alt="Capture de la configuration du serveur DNS" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i><span>dns-config.png — capture du service DNS à insérer ici</span></div>
+            </div>
+          </div>
+          <div class="config-info">
+            <h3>Service DNS — résolution de noms</h3>
+            <p>Le serveur DNS associe les noms de domaine internes aux adresses IP des serveurs Web, accessibles depuis les deux LAN.</p>
+            <div class="kv-list">
+              <div class="kv-row"><span class="k">Adresse du serveur</span><span class="v">192.168.30.2</span></div>
+              <div class="kv-row"><span class="k">www.l1srt.local</span><span class="v">→ 192.168.30.4</span></div>
+              <div class="kv-row"><span class="k">intranet.l1srt.local</span><span class="v">→ 192.168.30.5</span></div>
+              <div class="kv-row"><span class="k">Type d'enregistrement</span><span class="v">A Record</span></div>
+              <div class="kv-row"><span class="k">Service</span><span class="v">ON</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONFIGURATION FTP ===================== -->
+    <section class="section reveal" id="config-ftp">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Configuration</span>
+          <h2 class="section-title">Configuration FTP</h2>
+        </div>
+        <div class="card config-panel">
+          <div class="config-shot">
+            <div class="shot">
+              <img src="ftp-configuration.PNG" alt="Capture de la configuration du serveur FTP" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i><span>ftp-config.png — capture du service FTP à insérer ici</span></div>
+            </div>
+          </div>
+          <div class="config-info">
+            <h3>Service FTP — transfert de fichiers</h3>
+            <p>Un compte utilisateur dédié permet le dépôt et la récupération de fichiers depuis n'importe quel poste du réseau.</p>
+            <div class="kv-list">
+              <div class="kv-row"><span class="k">Adresse du serveur</span><span class="v">192.168.30.3</span></div>
+              <div class="kv-row"><span class="k">Utilisateur</span><span class="v">srt_admin</span></div>
+              <div class="kv-row"><span class="k">Droits</span><span class="v">Read · Write · List</span></div>
+              <div class="kv-row"><span class="k">Port</span><span class="v">21</span></div>
+              <div class="kv-row"><span class="k">Service</span><span class="v">ON</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONFIGURATION SERVEURS WEB ===================== -->
+    <section class="section section--alt reveal" id="config-web">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Configuration</span>
+          <h2 class="section-title">Configuration des serveurs Web</h2>
+        </div>
+        <div class="card config-panel">
+          <div class="config-shot">
+            <div class="shot">
+              <img src="web.PNG" alt="Capture de la configuration des serveurs Web" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>web-config.png — capture du service HTTP à insérer ici</span></div>
+            </div>
+          </div>
+          <div class="config-info">
+            <h3>Service HTTP — pages d'accueil</h3>
+            <p>Deux serveurs Web hébergent chacun une page HTML accessible par adresse IP ou par nom de domaine via le serveur DNS.</p>
+            <div class="kv-list">
+              <div class="kv-row"><span class="k">Web 1</span><span class="v">192.168.30.4 — port 80</span></div>
+              <div class="kv-row"><span class="k">Web 2</span><span class="v">192.168.30.5 — port 80</span></div>
+              <div class="kv-row"><span class="k">Protocole</span><span class="v">HTTP/1.1</span></div>
+              <div class="kv-row"><span class="k">Service</span><span class="v">ON</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GALERIE DES CAPTURES ===================== -->
+    <section class="section reveal" id="galerie">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Validation</span>
+          <h2 class="section-title">Galerie des captures</h2>
+          <p class="section-sub">Résultats des tests de connectivité effectués depuis les postes clients. Cliquez une capture pour l'agrandir.</p>
+        </div>
+        <div class="gallery-grid reveal-stagger">
+
+          <article class="card gallery-item" data-lightbox data-img="ping.png" data-caption="ping — test de connectivité">
+            <div class="shot">
+              <img src="topologiePNG.PNG" alt="Apercu de la topologie onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i><span>topologie.png</span></div>
+            </div>
+            <div class="gallery-caption"><div class="name">Topologie</div><div class="cmd">topologie.png</div></div>
+          </article>
+
+          <article class="card gallery-item" data-lightbox data-img="ping.png" data-caption="ping — test de connectivité">
+            <div class="shot">
+              <img src="ping.PNG" alt="Résultat de la commande ping" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i><span>ping.png</span></div>
+            </div>
+            <div class="gallery-caption"><div class="name">Test ping</div><div class="cmd">ping.png</div></div>
+          </article>
+
+          <article class="card gallery-item" data-lightbox data-img="ipconfig.png" data-caption="ipconfig — configuration IP du poste">
+            <div class="shot">
+              <img src="PC-IP-configuration.PNG" alt="Résultat de la commande ipconfig" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-desktop" aria-hidden="true"></i><span>ipconfig.png</span></div>
+            </div>
+            <div class="gallery-caption"><div class="name">Configuration IP</div><div class="cmd">ipconfig.png</div></div>
+          </article>
+
+          <article class="card gallery-item" data-lightbox data-img="tracert.png" data-caption="tracert — traçage de route">
+            <div class="shot">
+              <img src="tracert.PNG" alt="Résultat de la commande tracert" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-route" aria-hidden="true"></i><span>tracert.png</span></div>
+            </div>
+            <div class="gallery-caption"><div class="name">Traçage de route</div><div class="cmd">tracert.png</div></div>
+          </article>
+
+          <article class="card gallery-item" data-lightbox data-img="arp.png" data-caption="arp — table de résolution d'adresses">
+            <div class="shot">
+              <img src="arp.png" alt="Résultat de la commande arp" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-table-list" aria-hidden="true"></i><span>arp.png</span></div>
+            </div>
+            <div class="gallery-caption"><div class="name">Table ARP</div><div class="cmd">arp.png</div></div>
+          </article>
+
+          <article class="card gallery-item" data-lightbox data-img="netstat.png" data-caption="netstat — connexions actives">
+            <div class="shot">
+              <img src="netstat.png" alt="Résultat de la commande netstat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>netstat.png</span></div>
+            </div>
+            <div class="gallery-caption"><div class="name">Connexions actives</div><div class="cmd">netstat.png</div></div>
+          </article>
+
+          <article class="card gallery-item" data-lightbox data-img="nslookup.png" data-caption="nslookup — résolution DNS">
+            <div class="shot">
+              <img src="nslookup.PNG" alt="Résultat de la commande nslookup" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i><span>nslookup.png</span></div>
+            </div>
+            <div class="gallery-caption"><div class="name">Résolution DNS</div><div class="cmd">nslookup.png</div></div>
+          </article>
+
+          <article class="card gallery-item" data-lightbox data-img="ftp-test.png" data-caption="ftp — test du transfert de fichiers">
+            <div class="shot">
+              <img src="Connect-in-ftp.PNG" alt="Résultat du test FTP" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="shot-fallback" style="display:none;"><i class="fa-solid fa-folder-tree" aria-hidden="true"></i><span>ftp-test.png</span></div>
+            </div>
+            <div class="gallery-caption"><div class="name">Test FTP</div><div class="cmd">ftp-test.png</div></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ADMINISTRATION RÉSEAU — COMMANDES ===================== -->
+    <section class="section section--alt reveal" id="commandes">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Diagnostic</span>
+          <h2 class="section-title">Administration réseau & commandes</h2>
+          <p class="section-sub">Les commandes utilisées pour configurer et diagnostiquer le réseau, et ce qu'elles permettent de vérifier.</p>
+        </div>
+        <div class="cmd-list">
+          <article class="card cmd-item">
+            <div><div class="cmd-name">ping</div><div class="cmd-syntax">ping &lt;adresse_ip&gt;</div></div>
+            <p class="cmd-desc">Envoie des requêtes ICMP pour vérifier qu'un hôte distant est <strong>joignable</strong> et mesurer le temps de réponse. Utilisée pour valider la connectivité entre les postes des deux LAN et les serveurs.</p>
+          </article>
+          <article class="card cmd-item">
+            <div><div class="cmd-name">ipconfig</div><div class="cmd-syntax">ipconfig /all</div></div>
+            <p class="cmd-desc">Affiche la <strong>configuration IP</strong> du poste : adresse IP, masque de sous-réseau et passerelle par défaut. Sert à vérifier que chaque PC a bien reçu son adresse selon le plan d'adressage.</p>
+          </article>
+          <article class="card cmd-item">
+            <div><div class="cmd-name">tracert</div><div class="cmd-syntax">tracert &lt;adresse_ip&gt;</div></div>
+            <p class="cmd-desc">Affiche le <strong>chemin emprunté</strong> par les paquets jusqu'à la destination, saut par saut. Permet de confirmer que le routeur intervient bien dans la communication inter-LAN.</p>
+          </article>
+          <article class="card cmd-item">
+            <div><div class="cmd-name">nslookup</div><div class="cmd-syntax">nslookup &lt;nom_de_domaine&gt;</div></div>
+            <p class="cmd-desc">Interroge le <strong>serveur DNS</strong> pour résoudre un nom de domaine en adresse IP. Valide la configuration des enregistrements DNS du projet.</p>
+          </article>
+          <article class="card cmd-item">
+            <div><div class="cmd-name">ftp</div><div class="cmd-syntax">ftp &lt;adresse_ip&gt;</div></div>
+            <p class="cmd-desc">Ouvre une <strong>connexion FTP</strong> vers le serveur de fichiers pour s'authentifier, lister, déposer ou récupérer des fichiers.</p>
+          </article>
+          <article class="card cmd-item">
+            <div><div class="cmd-name">arp</div><div class="cmd-syntax">arp -a</div></div>
+            <p class="cmd-desc">Affiche la <strong>table de correspondance</strong> entre adresses IP et adresses MAC connues du poste, utile pour diagnostiquer la couche liaison de données.</p>
+          </article>
+          <article class="card cmd-item">
+            <div><div class="cmd-name">netstat</div><div class="cmd-syntax">netstat -n</div></div>
+            <p class="cmd-desc">Liste les <strong>connexions réseau actives</strong> du poste, permettant de vérifier les sessions ouvertes vers les serveurs FTP et Web.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RÉSULTATS OBTENUS ===================== -->
+    <section class="section reveal" id="resultats">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Bilan</span>
+          <h2 class="section-title">Résultats obtenus</h2>
+        </div>
+        <div class="outcome-grid reveal-stagger">
+          <article class="card outcome-card"><div class="infra-icon"><i class="fa-solid fa-circle-check"></i></div><h3>20/20 postes connectés</h3><p>L'ensemble des postes clients communique avec le reste du réseau sans perte de paquets.</p></article>
+          <article class="card outcome-card"><div class="infra-icon"><i class="fa-solid fa-circle-check"></i></div><h3>3 services validés</h3><p>DNS, FTP et Web répondent correctement aux tests effectués depuis les deux LAN.</p></article>
+          <article class="card outcome-card"><div class="infra-icon"><i class="fa-solid fa-circle-check"></i></div><h3>7 commandes documentées</h3><p>Chaque étape de diagnostic est tracée par une capture d'écran et son explication.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONCLUSION ===================== -->
+    <section class="section section--alt reveal" id="conclusion">
+      <div class="container">
+        <div class="conclusion-panel">
+          <h2>Conclusion</h2>
+          <p>Ce projet a permis de mettre en pratique, sur un cas concret, l'ensemble des compétences du module Systèmes & Réseaux Télécoms : conception d'architecture, adressage IP, configuration d'équipements Cisco, déploiement de services réseau et diagnostic. Au-delà de la simulation Packet Tracer, sa mise en forme sous la forme d'un site web vitrine illustre la capacité de l'équipe à documenter et présenter un travail technique avec la rigueur attendue en entreprise.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de la capture">
+    <button class="lightbox-close" aria-label="Fermer l'aperçu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <div class="lightbox-inner">
+      <div class="shot"></div>
+      <p class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand"><span class="brand-mark">L1</span> L1-SRT</a>
+          <p>L1-SRT Network Infrastructure Project — réalisé par Abdourahmane Niang (Niang-pixels) & Mouhamed Ndiaye.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <a href="index.html">Accueil</a>
+            <a href="about.html">À propos</a>
+            <a href="project.html">Projet</a>
+          </div>
+          <div class="footer-col">
+            <h4>Liens rapides</h4>
+            <a href="#" data-github-link><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repository</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>L1-SRT Network Infrastructure Project</span>
+        <span>© <span data-year>2026</span> — Réalisé par Abdourahmane Niang (Niang-pixels) & Mouhamed Ndiaye</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

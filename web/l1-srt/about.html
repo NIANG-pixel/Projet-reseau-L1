@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos du projet | L1-SRT Network Infrastructure</title>
+  <meta name="description" content="Présentation, objectifs, architecture, services réseau, protocoles, défis et résultats du projet d'infrastructure réseau L1-SRT réalisé avec Cisco Packet Tracer.">
+  <meta name="keywords" content="à propos, objectifs réseau, architecture réseau, services réseau, protocoles, Cisco Packet Tracer, L1-SRT">
+  <meta name="author" content="Abdourahmane Niang (Niang-pixels) & Mouhamed Ndiaye">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">L1</span> L1-SRT</a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="about.html" class="active">À propos</a>
+        <a href="project.html">Projet</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-secondary btn-sm" data-github-link>
+          <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repository
+        </a>
+        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== EN-TÊTE DE PAGE ===================== -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Accueil</a> <i class="fa-solid fa-chevron-right" style="font-size:0.6rem;"></i> <span>À propos</span></div>
+        <h1>À propos du projet L1-SRT</h1>
+        <p>Le détail de la démarche : présentation, objectifs pédagogiques, architecture retenue, services déployés, protocoles mobilisés, difficultés rencontrées et résultats obtenus.</p>
+      </div>
+    </section>
+
+    <!-- ===================== PRÉSENTATION DU PROJET ===================== -->
+    <section class="section reveal" id="presentation">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 — Présentation</span>
+          <h2 class="section-title">Présentation du projet</h2>
+        </div>
+        <p class="about-lede">Le projet <strong>L1-SRT Network Infrastructure</strong> est une simulation complète d'un système d'information d'entreprise, réalisée dans le cadre du module Systèmes & Réseaux Télécoms. Il couvre l'ensemble du cycle d'un déploiement réseau : étude du besoin, plan d'adressage, câblage logique, configuration des équipements actifs, mise en service des serveurs applicatifs et validation par des tests de connectivité. L'environnement est entièrement simulé sous <strong>Cisco Packet Tracer</strong>, ce qui a permis d'expérimenter sans contrainte matérielle tout en respectant les standards professionnels de configuration Cisco IOS.</p>
+      </div>
+    </section>
+
+    <!-- ===================== OBJECTIFS ===================== -->
+    <section class="section section--alt reveal" id="objectifs">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 — Objectifs</span>
+          <h2 class="section-title">Objectifs du projet</h2>
+          <p class="section-sub">Quatre objectifs pédagogiques structurent l'ensemble de la réalisation.</p>
+        </div>
+        <div class="objectives-grid reveal-stagger">
+          <div class="card objective-item">
+            <span class="objective-num">01</span>
+            <div><h3>Concevoir une architecture cohérente</h3><p>Définir une topologie à deux LAN, un adressage IP structuré et un plan de câblage logique reproductible.</p></div>
+          </div>
+          <div class="card objective-item">
+            <span class="objective-num">02</span>
+            <div><h3>Configurer les équipements actifs</h3><p>Mettre en service le routeur et les deux switches Cisco : interfaces, routage, VLAN et sécurité de base.</p></div>
+          </div>
+          <div class="card objective-item">
+            <span class="objective-num">03</span>
+            <div><h3>Déployer les services réseau</h3><p>Installer et configurer les serveurs DNS, FTP et Web, puis vérifier leur accessibilité depuis les deux LAN.</p></div>
+          </div>
+          <div class="card objective-item">
+            <span class="objective-num">04</span>
+            <div><h3>Valider par le diagnostic</h3><p>Prouver le bon fonctionnement du réseau à l'aide des commandes d'administration standard (ping, tracert, nslookup…).</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ARCHITECTURE GÉNÉRALE ===================== -->
+    <section class="section reveal" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 — Architecture</span>
+          <h2 class="section-title">Architecture générale</h2>
+        </div>
+        <p class="about-lede" style="font-size:var(--fs-md); margin-bottom:32px;">Le réseau s'organise autour d'un <strong>routeur Cisco central</strong>, point de jonction entre deux réseaux locaux indépendants. Chaque LAN est raccordé à un <strong>switch Cisco</strong> dédié, lui-même connecté à dix postes clients. Les trois serveurs applicatifs (DNS, FTP, Web ×2) sont rattachés au routeur et accessibles depuis l'ensemble de l'infrastructure, garantissant une résolution de noms et un accès aux ressources homogènes sur les deux segments.</p>
+
+        <div class="grid grid--3 reveal-stagger">
+          <article class="card service-card"><div class="infra-icon"><i class="fa-solid fa-route"></i></div><h3>Routage inter-LAN</h3><p>Un routeur unique assure l'interconnexion et le routage entre les deux réseaux locaux.</p></article>
+          <article class="card service-card"><div class="infra-icon"><i class="fa-solid fa-code-branch"></i></div><h3>Commutation Cisco</h3><p>Deux switches distribuent la connectivité vers les vingt postes clients du réseau.</p></article>
+          <article class="card service-card"><div class="infra-icon"><i class="fa-solid fa-sitemap"></i></div><h3>Plan d'adressage structuré</h3><p>Chaque LAN dispose de sa propre plage IP, documentée dans le plan d'adressage du projet.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES RÉSEAU DÉPLOYÉS ===================== -->
+    <section class="section section--alt reveal" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">04 — Services</span>
+          <h2 class="section-title">Services réseau déployés</h2>
+        </div>
+        <div class="grid grid--3 reveal-stagger">
+          <article class="card service-card"><div class="infra-icon"><i class="fa-solid fa-tower-broadcast"></i></div><h3>Serveur DNS</h3><p>Résolution des noms de domaine internes vers les adresses IP des serveurs Web et FTP.</p></article>
+          <article class="card service-card"><div class="infra-icon"><i class="fa-solid fa-folder-tree"></i></div><h3>Serveur FTP</h3><p>Dépôt et récupération de fichiers, avec comptes utilisateurs et droits d'accès configurés.</p></article>
+          <article class="card service-card"><div class="infra-icon"><i class="fa-solid fa-globe"></i></div><h3>Serveurs Web (×2)</h3><p>Hébergement de pages HTTP accessibles par nom de domaine depuis les deux LAN.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROTOCOLES UTILISÉS ===================== -->
+    <section class="section reveal" id="protocoles">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">05 — Protocoles</span>
+          <h2 class="section-title">Protocoles utilisés</h2>
+        </div>
+        <div class="chip-grid">
+          <span class="chip"><i class="fa-solid fa-network-wired"></i> TCP/IP</span>
+          <span class="chip"><i class="fa-solid fa-tower-broadcast"></i> DNS</span>
+          <span class="chip"><i class="fa-solid fa-globe"></i> HTTP</span>
+          <span class="chip"><i class="fa-solid fa-file-arrow-up"></i> FTP</span>
+          <span class="chip"><i class="fa-solid fa-satellite-dish"></i> ICMP</span>
+          <span class="chip"><i class="fa-solid fa-route"></i> Routing</span>
+          <span class="chip"><i class="fa-solid fa-code-branch"></i> Switching</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TIMELINE — DÉROULÉ DU PROJET ===================== -->
+    <section class="section section--alt reveal" id="parcours">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Déroulé</span>
+          <h2 class="section-title">De la maquette au réseau fonctionnel</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="tag">Étape 1</span>
+            <h3>Étude et plan d'adressage</h3>
+            <p>Définition de la topologie cible, découpage en deux LAN et attribution des plages IP.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="tag">Étape 2</span>
+            <h3>Câblage et configuration des équipements actifs</h3>
+            <p>Mise en place du routeur et des switches Cisco, configuration des interfaces et du routage.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="tag">Étape 3</span>
+            <h3>Déploiement des serveurs</h3>
+            <p>Installation des services DNS, FTP et Web, puis association des noms de domaine internes.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="tag">Étape 4</span>
+            <h3>Tests et diagnostic réseau</h3>
+            <p>Validation de la connectivité de bout en bout à l'aide des commandes ping, tracert, nslookup et arp.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="tag">Étape 5</span>
+            <h3>Documentation et vitrine</h3>
+            <p>Rédaction de la documentation technique et réalisation de ce site de présentation du projet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DÉFIS RENCONTRÉS ===================== -->
+    <section class="section reveal" id="defis">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">06 — Défis</span>
+          <h2 class="section-title">Défis rencontrés</h2>
+        </div>
+        <div class="grid grid--2 reveal-stagger">
+          <article class="card challenge-card">
+            <span class="challenge-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <div><h3>Résolution DNS inter-LAN</h3><p>La résolution des noms de domaine entre les deux LAN nécessitait une configuration précise du serveur DNS et des passerelles, corrigée après plusieurs itérations de tests.</p></div>
+          </article>
+          <article class="card challenge-card">
+            <span class="challenge-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <div><h3>Plan d'adressage IP</h3><p>Éviter le chevauchement des plages d'adresses entre les deux LAN a demandé une planification rigoureuse du sous-réseau.</p></div>
+          </article>
+          <article class="card challenge-card">
+            <span class="challenge-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <div><h3>Accès FTP entre segments</h3><p>L'accès au serveur FTP depuis le second LAN a nécessité la vérification des routes et des règles d'accès sur le routeur.</p></div>
+          </article>
+          <article class="card challenge-card">
+            <span class="challenge-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <div><h3>Validation à grande échelle</h3><p>Tester individuellement la connectivité des vingt postes clients a demandé une méthodologie de diagnostic systématique.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RÉSULTATS OBTENUS ===================== -->
+    <section class="section section--alt reveal" id="resultats">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">07 — Résultats</span>
+          <h2 class="section-title">Résultats obtenus</h2>
+          <p class="section-sub">Une infrastructure fonctionnelle, testée et documentée de bout en bout.</p>
+        </div>
+        <div class="outcome-grid reveal-stagger">
+          <article class="card outcome-card"><div class="infra-icon"><i class="fa-solid fa-circle-check"></i></div><h3>Connectivité totale</h3><p>Les 20 postes clients communiquent entre eux et avec les serveurs sur les deux LAN.</p></article>
+          <article class="card outcome-card"><div class="infra-icon"><i class="fa-solid fa-circle-check"></i></div><h3>Services opérationnels</h3><p>DNS, FTP et Web répondent correctement aux requêtes depuis n'importe quel poste du réseau.</p></article>
+          <article class="card outcome-card"><div class="infra-icon"><i class="fa-solid fa-circle-check"></i></div><h3>Diagnostic validé</h3><p>Les commandes ping, tracert, nslookup et arp confirment la cohérence de l'architecture déployée.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand"><span class="brand-mark">L1</span> L1-SRT</a>
+          <p>L1-SRT Network Infrastructure Project — réalisé par Abdourahmane Niang (Niang-pixels) & Mouhamed Ndiaye.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <a href="index.html">Accueil</a>
+            <a href="about.html">À propos</a>
+            <a href="project.html">Projet</a>
+          </div>
+          <div class="footer-col">
+            <h4>Liens rapides</h4>
+            <a href="#" data-github-link><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repository</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>L1-SRT Network Infrastructure Project</span>
+        <span>© <span data-year>2026</span> — Réalisé par Abdourahmane Niang (Niang-pixels) & Mouhamed Ndiaye</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
